@@ -1,0 +1,23 @@
+# dbt generated folders
+/target
+/dbt_packages
+/logs
+
+
+
+# Python virtual environment
+.venv
+venv/
+env/
+*.pyc
+__pycache__/
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Operating System files
+
+# Windows
+Thumbs.db
+

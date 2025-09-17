@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  # Staging Models
+  - name: stg_products
+    description: "Staging model for the raw product catalog. Cleans and standardizes product data."
+
+  - name: stg_marketing_events
+    description: "Staging model for marketing and holiday events. Casts dates and renames columns."
+
+  - name: stg_sales
+    description: "Staging model for raw sales transactions. Renames columns and casts data types for dates and prices."
+
+  # Intermediate Models
+  - name: int_sales_aggregated_to_daily
+    description: "Aggregates transactional sales data to the daily level, calculating total quantity sold and revenue per product per day."
+
+  - name: int_date_spine
+    description: "Creates a complete date spine from 2024 to 2025 using the dbt_date package. Enriches dates with marketing event information."
+
+  - name: int_daily_sales
+    description: "A scaffolded model that ensures a record exists for every product on every day within the analysis period. Fills in non-sales days with zeros."
+
+  # Mart Model
+  - name: fct_daily_product_sales
+    description: "The final, feature-rich fact table for time-series analysis. Contains one row per product per day, enriched with lag features and rolling window calculations for demand forecasting."
+    columns:
+      - name: date_day
+        description: "The specific day for the sales record."
+      - name: product_id
+        description: "The unique identifier for the product."
+      - name: daily_quantity_sold
+        description: "The total quantity of the product sold on this day."
+        tests:
+          - not_null
